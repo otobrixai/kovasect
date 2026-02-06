@@ -1,0 +1,32 @@
+{
+  "version": "4.0",
+  "absolute_limits": {
+    "max_context_tokens": 80000,
+    "max_cost_per_operation_usd": 5.0,
+    "max_lines_per_change": 500,
+    "max_files_per_explore_operation": 5,
+    "max_healing_attempts": 3,
+    "snapshot_interval_minutes": 10
+  },
+  "forbidden_patterns": {
+    "security": [
+      "API_KEY\\s*=\\s*['\"][^'\"]+['\"]",
+      "SECRET\\s*=\\s*['\"][^'\"]+['\"]",
+      "PASSWORD\\s*=\\s*['\"][^'\"]+['\"]",
+      "PRIVATE KEY",
+      "mongodb(\\+srv)?://[^:]+:[^@]+@",
+      "postgres://[^:]+:[^@]+@"
+    ],
+    "architecture": [
+      "apps/web.*domain\\/logic",
+      "apps/api.*\\.spec\\.ts.*skip",
+      "import.*\\.\\.\\/\\.\\.\\/\\.\\.\\/core"
+    ]
+  },
+  "required_structure": {
+    "core_exists": true,
+    "shared_schema_single_source": true,
+    "apps_separation": true,
+    "execution_tools": true
+  }
+}

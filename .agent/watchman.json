@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "triggers": [
+    {
+      "event": "file_save",
+      "action": "guardian.ts --check {filepath}",
+      "on_fail": "block"
+    },
+    {
+      "event": "type_error",
+      "action": "surgeon.ts --diagnose {error_log}",
+      "on_fail": "surgeon.ts --heal {error_log} --file={filepath}",
+      "max_attempts": 3,
+      "after_max": "rollback.ts --auto-recover --reason=\"Healing failed 3x\""
+    },
+    {
+      "event": "test_fail",
+      "action": "surgeon.ts --heal {test_output} --file={test_file}",
+      "on_fail": "rollback.ts --auto-recover --reason=\"Tests failing after healing\""
+    },
+    {
+      "event": "validation_fail_3x",
+      "action": "rollback.ts --auto-recover --reason=\"Validation threshold exceeded\""
+    },
+    {
+      "event": "mode_switch",
+      "action": "rollback.ts --snapshot --trigger=\"Mode change to {new_mode}\"",
+      "auto": true
+    }
+  ],
+  "snapshot_schedule": {
+    "on_mode_switch": true,
+    "every_n_minutes": 10,
+    "before_risky_operation": true
+  }
+}

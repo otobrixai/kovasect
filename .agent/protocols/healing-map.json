@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "patterns": [
+    {
+      "id": "ts-missing-import",
+      "trigger": "Cannot find name '([A-Z][a-zA-Z]+)'",
+      "type": "typescript",
+      "fix": "import { $1 } from '@core/schema';",
+      "position": "top-of-file",
+      "confidence": 0.9
+    },
+    {
+      "id": "ts-type-mismatch",
+      "trigger": "Type 'string' is not assignable to type 'number'",
+      "type": "typescript",
+      "fix": "parseInt($cursor)",
+      "confidence": 0.7
+    },
+    {
+      "id": "ts-optional-chain",
+      "trigger": "Object is possibly 'undefined'",
+      "type": "typescript", 
+      "fix": "$cursor?.",
+      "confidence": 0.8
+    },
+    {
+      "id": "test-missing-mock",
+      "trigger": "Cannot spyOn on a primitive value",
+      "type": "jest/vitest",
+      "fix": "vi.mock('$module', () => ({ $property: vi.fn() }))",
+      "position": "before-test",
+      "confidence": 0.75
+    },
+    {
+      "id": "ssot-duplicate-type",
+      "trigger": "SSOT VIOLATION: Type defined outside core/schema.ts",
+      "type": "guardian",
+      "fix": "move-to-core",
+      "action": "extract_type_to_core",
+      "confidence": 0.95
+    },
+    {
+      "id": "missing-return-type",
+      "trigger": "Missing return type on function",
+      "type": "typescript",
+      "fix": ": $inferred_type",
+      "confidence": 0.85
+    },
+    {
+      "id": "unused-variable",
+      "trigger": "'(\\w+)' is declared but its value is never read",
+      "type": "typescript",
+      "fix": "_$1",
+      "confidence": 0.9
+    },
+    {
+      "id": "eslint-unused-imports",
+      "trigger": "'(\\w+)' is defined but never used",
+      "type": "eslint",
+      "fix": "remove-line",
+      "confidence": 0.9
+    },
+    {
+      "id": "prisma-missing-relation",
+      "trigger": "Foreign key constraint failed",
+      "type": "database",
+      "fix": "await prisma.$table.create({ data: { ... } })",
+      "confidence": 0.6
+    }
+  ],
+  "strategies": {
+    "auto_apply_confidence_threshold": 0.85,
+    "max_attempts_per_error": 3,
+    "rollback_on_failure": true
+  }
+}

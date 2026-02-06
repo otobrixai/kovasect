@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "frozen": false,
+  "entities": {
+    "User": {
+      "status": "mutable",
+      "locked_fields": ["id"],
+      "last_modified": null
+    },
+    "Order": {
+      "status": "mutable", 
+      "locked_fields": [],
+      "last_modified": null
+    }
+  },
+  "enforcement": {
+    "allow_additions": true,
+    "allow_optional": true,
+    "forbid_deletions": true,
+    "forbid_type_changes": true,
+    "migration_required_for": ["deletion", "rename", "type_change"]
+  }
+}

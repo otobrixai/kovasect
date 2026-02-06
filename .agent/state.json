@@ -1,0 +1,17 @@
+{
+  "mode": "EXPLORE",
+  "phase": 0,
+  "snapshots": {
+    "lastExplore": null,
+    "lastCommit": null,
+    "preSwitch": null
+  },
+  "metrics": {
+    "filesCreated": 0,
+    "testsWritten": 0,
+    "errorsCaught": 0,
+    "healingsApplied": 0,
+    "rollbacks": 0
+  },
+  "history": []
+}

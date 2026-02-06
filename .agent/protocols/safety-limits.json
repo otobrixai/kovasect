@@ -1,0 +1,35 @@
+{
+  "version": "4.0",
+  "modes": {
+    "EXPLORE": {
+      "maxFilesPerOperation": 5,
+      "allowTypeDuplicates": true,
+      "requireTests": false,
+      "schemaMutable": true,
+      "autoFix": true,
+      "snapshotInterval": 600
+    },
+    "COMMIT": {
+      "maxFilesPerOperation": 0,
+      "allowTypeDuplicates": false,
+      "requireTests": true,
+      "schemaMutable": false,
+      "autoFix": false,
+      "snapshotInterval": 0
+    }
+  },
+  "absoluteLimits": {
+    "maxLineChange": 500,
+    "maxContextTokens": 80000,
+    "maxCostUSD": 5.0,
+    "forbiddenPatterns": [
+      "API_KEY.*=.*['\"][^'\"]+['\"]",
+      "password.*=.*['\"][^'\"]+['\"]",
+      "-----BEGIN (RSA |EC )?PRIVATE KEY-----"
+    ],
+    "requiredImports": {
+      "apps/web": "@core/schema",
+      "apps/api": "@core/schema"
+    }
+  }
+}

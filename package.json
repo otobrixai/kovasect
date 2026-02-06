@@ -1,0 +1,20 @@
+{
+  "name": "agentic-project-template",
+  "version": "1.0.0",
+  "scripts": {
+    "bootstrap": "tsx execution/bootstrap.ts",
+    "agent:status": "tsx execution/mode-switcher.ts --status",
+    "agent:commit": "tsx execution/mode-switcher.ts --to=COMMIT",
+    "agent:explore": "tsx execution/mode-switcher.ts --to=EXPLORE",
+    "agent:snap": "tsx execution/rollback.ts --snapshot",
+    "validate": "tsx execution/validate.ts --strict",
+    "type-check": "tsc --noEmit",
+    "seed": "tsx scripts/seed-mock-data.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "glob": "^10.0.0"
+  }
+}
